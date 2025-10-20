@@ -1,9 +1,8 @@
-// components/TestMethodCard.tsx
+// ...existing code...
 "use client";
 
 import React from 'react';
-import { motion } from 'framer-motion';
-// Import icons from lucide-react (assuming you installed it previously)
+import { motion, Variants, Transition } from 'framer-motion';
 import { ClipboardCheck, Gauge, Repeat2, MousePointer2, ShieldCheck, Aperture, LucideIcon } from 'lucide-react';
 
 // Map icon names to actual Lucide components
@@ -18,12 +17,15 @@ interface TestMethodCardProps {
   color: string;
 }
 
-const itemVariants = {
+// explicitly type the transition and variants to satisfy TS
+const springTransition: Transition = { type: "spring", stiffness: 100 };
+
+const itemVariants: Variants = {
   hidden: { y: 20, opacity: 0 },
-  visible: { 
-    y: 0, 
+  visible: {
+    y: 0,
     opacity: 1,
-    transition: { type: "spring", stiffness: 100 }
+    transition: springTransition,
   },
 };
 
@@ -31,7 +33,6 @@ export const TestMethodCard: React.FC<TestMethodCardProps> = ({ title, descripti
   const IconComponent = iconMap[icon];
 
   return (
-    // Use motion.div to apply Framer Motion variants
     <motion.div
       variants={itemVariants}
       className="p-6 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col h-full"
@@ -41,12 +42,7 @@ export const TestMethodCard: React.FC<TestMethodCardProps> = ({ title, descripti
       </div>
       <h3 className="text-xl font-bold mb-2 text-gray-900 dark:text-white">{title}</h3>
       <p className="text-gray-600 dark:text-gray-400 flex-grow">{description}</p>
-      {/*<a 
-        href="#" 
-        className="mt-4 text-primary font-semibold hover:underline self-start"
-      >
-        Explore Deep Dive →
-      </a>*/}
     </motion.div>
   );
 };
+// ...existing code...
